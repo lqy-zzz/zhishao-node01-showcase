@@ -1,0 +1,17 @@
+# Build & IDE artifacts
+build/
+.vscode/
+.idea/
+*.bin
+*.elf
+*.map
+
+# Secrets & local data
+secrets.h
+.env
+*.local.*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
