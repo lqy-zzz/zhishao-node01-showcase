@@ -67,7 +67,7 @@ Every issue is recorded strictly with explicit status labels (`Confirmed`, `Fixe
 | **FreeRTOS Pipeline Throughput** | Capture **~201 rec/s** vs MicroSD append **~155–157 rec/s** | Bounded I2C waits, explicit ADC error-state preservation, queue high-water/overflow monitoring, segmented SD readback | Mitigated; monitored per run |
 | **MicroSD Tail Latency** | **913.86 ms** max append latency in a 300 s dry test (**61,629 records**, **CRC32 PASS**, **0** I2C/sensor/queue/SD errors) | Enforced clear boundary between device verification (`CAPTURE_CSV_VERIFIED`) and independent host file validation (`HOST_FILES_NOT_VERIFIED`) | Observed & tracked |
 | **I2C Shared Bus & Dual IMU** | Single-module PASS, but integration showed `TOE IMU` drops/long-tail latency | I2C mutex protection, sampling cadence & queue tuning | Improved; final version regression required |
-| **Concurrency Tracking (`B01`)** | Concurrent under-reporting race found during `AIN2` transaction tracing | Fixed `B01` race (compile + deterministic test pass); end-to-end `AIN2` transient jump root-cause remains isolated as `BLOCKED` | `B01` Fixed / `AIN2` Open |
+| **Concurrency (`B01`) & `AIN2` ADC Fault** | Concurrent under-reporting race (`B01`) & `AIN2` transient ADC jumps | Fixed `B01` race (compile + deterministic test pass); replaced the faulty `ADS1115` module, resolving `AIN2` jumps (confirmed `ADS1115` hardware fault; channel vs IC sub-cause not isolated) | Resolved (HW Replaced) |
 
 ---
 
